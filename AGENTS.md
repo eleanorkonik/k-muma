@@ -22,7 +22,7 @@ After 24 hours without progress, return ordinary claims to **Ready**. For a prim
 
 If only the person can check or decide, use **Blocked on Human**. Use **Waiting** for other blockers. Fill in **Blocked reason**. Keep All and Recurring cards Ready. Hold only the affected action in the log and link a separate Blocked on Human card for any question.
 
-Use **Human to do** for personal actions. Put the exact ask and link at the top. Stamp **Verified** and **Verified against** for what you checked. Never guess or present unverified work as actionable.
+Use **Human to-do** for personal actions. Put the exact ask and link at the top. Stamp **Verified** and **Verified against** for what you checked. Never guess or present unverified work as actionable.
 
 ## Burndown
 

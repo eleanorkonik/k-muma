@@ -9,7 +9,7 @@ import re
 import subprocess
 import sys
 
-STATUSES = {"Inbox", "Ready", "In progress", "Waiting", "Blocked on Human", "Human to do", "Done"}
+STATUSES = {"Inbox", "Ready", "In progress", "Waiting", "Blocked on Human", "Human to-do", "Done"}
 SKIP = {"Agent Task Board — index.md", "card-template.md"}
 DATES = ("Verified", "Deferred until", "Do by", "Last update")
 
@@ -85,7 +85,7 @@ def lint(path, warnings=None):
             problems.append(f"{key} {fields[key]!r} is not {options}")
     if status in ("Blocked on Human", "Waiting") and not fields.get("Blocked reason"):
         problems.append(f"{status} card has no Blocked reason")
-    if status in ("Blocked on Human", "Human to do"):
+    if status in ("Blocked on Human", "Human to-do"):
         missing = [key for key in ("Verified", "Verified against") if not fields.get(key)]
         if missing:
             warnings.append(f"Needs verification. Missing {' and '.join(missing)}.")

@@ -38,7 +38,7 @@ views:
     - file.ext == "md"
     - or:
       - Status == "Blocked on Human"
-      - Status == "Human to do"
+      - Status == "Human to-do"
     - '!formula.later'
     - file.name != "Agent Task Board — index"
     - file.name != "card-template"

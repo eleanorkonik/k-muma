@@ -37,7 +37,7 @@ You are running a burndown wave against a shared kanban board. Skip jobs and all
 - If a card says Ready but is actually waiting on something, reclassify it to its true status in the same pass and move on.
 - Run parallel sub-waves where cards are independent; never let two workers edit the same file.
 - Land every state change on the card in the same pass: frontmatter, a dated log line, and the result with its receipts (paths re-fetched, output quoted, counts checked). Your say-so does not close a card; the evidence on the card does.
-- When only the person can check or decide, use Blocked on Human and put the exact ask in Blocked reason. For other blockers use Waiting with a Blocked reason. Use Human to do for personal actions. On shared cards hold the affected action in the log and link a separate card for a human question. Batch decisions.
+- When only the person can check or decide, use Blocked on Human and put the exact ask in Blocked reason. For other blockers use Waiting with a Blocked reason. Use Human to-do for personal actions. On shared cards hold the affected action in the log and link a separate card for a human question. Batch decisions.
 
 **Stop conditions.** Stop when the first of these fires, and report which one fired:
 

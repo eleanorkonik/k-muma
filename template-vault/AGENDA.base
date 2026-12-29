@@ -6,7 +6,7 @@ filters:
     - file.name != "card-template"
     - or:
         - Status == "Blocked on Human"
-        - Status == "Human to do"
+        - Status == "Human to-do"
 formulas:
   dated: 'note["Deferred until"].isType("date") && note["Deferred until"].toString().length == 10'
   later: 'formula.dated && note["Deferred until"] > today()'

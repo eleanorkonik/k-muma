@@ -4,7 +4,7 @@ Every card is a Markdown file in the board folder. The filename is the card's ti
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| Status | one of the seven lifecycle values | always | Inbox, Ready, In progress, Waiting, Blocked on Human, Human to do, Done |
+| Status | one of the seven lifecycle values | always | Inbox, Ready, In progress, Waiting, Blocked on Human, Human to-do, Done |
 | Owner | list | always | Named agents or people, or Anyone, All, Recurring |
 | Summary | one line of plain text | always | What the task is and what it needs; shown under the title in every view |
 | Priority | P1 Now, P2 Soon, P3 Later | on open cards | P1 outranks P2 outranks P3 in every queue and burn wave |
@@ -21,7 +21,7 @@ Every card is a Markdown file in the board folder. The filename is the card's ti
 | Verified | date | on cards surfaced to the human as actionable | The day the card's premise was checked against its authoritative source |
 | Verified against | short text | with Verified | The source actually checked: the live page, the account, the file itself |
 
-The board's **Human** view and the **Human agenda** show two statuses. Use **Human to do** for a task you'll do yourself and **Blocked on Human** for a decision an agent needs from you. The agent can keep ownership. The template starts in **Inbox**. You'll find those cards on the full board even if you're the owner. Change the status to put one on your agenda.
+The board's **Human** view and the **Human agenda** show two statuses. Use **Human to-do** for a task you'll do yourself and **Blocked on Human** for a decision an agent needs from you. The agent can keep ownership. The template starts in **Inbox**. You'll find those cards on the full board even if you're the owner. Change the status to put one on your agenda.
 
 Cards in either human status stay visible without verification. A future **Deferred until** date moves them to **Deferred** until that date.
 

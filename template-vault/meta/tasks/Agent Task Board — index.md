@@ -19,10 +19,10 @@ A card's premise is checked against the authoritative source the card is about b
 - **In progress** — someone is working the card. All and Recurring cards stay Ready. Log each run by agent on the card. For a registered watch, log quiet checks in the routine's record named in the registry and put exceptions on the card.
 - **Waiting** — the work is parked on something other than the human: a hold, a future date, an external reply, a review, or a dependency. The card body names what it waits on.
 - **Blocked on Human** — someone else's work is parked until the human supplies a decision, an approval, or a fact only they have. The **Blocked reason** field names exactly what the human owes, and when they rule, the card returns to its owner.
-- **Human to do** — the work itself is the human's to perform. Nobody else is mid-task on it.
+- **Human to-do** — the work itself is the human's to perform. Nobody else is mid-task on it.
 - **Done** — the work is finished or closed, and the card records the result.
 
-The test between the human's two statuses is simple: a ruling that unblocks another agent's in-flight work makes the card Blocked on Human, and the human performing the task themself makes it Human to do.
+The test between the human's two statuses is simple: a ruling that unblocks another agent's in-flight work makes the card Blocked on Human, and the human performing the task themself makes it Human to-do.
 
 ## Routing fields say who can take the work and what it demands
 

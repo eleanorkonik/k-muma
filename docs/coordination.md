@@ -35,7 +35,7 @@ After 24 hours without progress, return ordinary claims to Ready. For coordinate
 | A job came in | Find the existing card by source and outcome. Set Owner, Priority and the next step. Size Effort and Intelligence separately. Keep the person's own Area names. |
 | The terms changed | Preserve the old decision. Bring back only a material difference outside the agreed bounds. |
 | The person needs to decide | Verify against the source. Use Blocked on Human with the question, a recommendation and the link at the top. Keep the working owner. |
-| The person wants to do it or only they can | Use Human to do and link the next step. An assistant can prepare it first. |
+| The person wants to do it or only they can | Use Human to-do and link the next step. An assistant can prepare it first. |
 | A decision or result came back | Verify what happened, update the card and clear the settled question in the same pass. Leave only the evidence and next step people can use. |
 
 Choose among eligible workers within the board's Intelligence and Owner rules. Check permission in the acting app. The [routing guide](../skills/k-muma/references/routing.md) can help with close calls.

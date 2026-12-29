@@ -16,7 +16,7 @@ class BoardLintTest(unittest.TestCase):
             if not fields.startswith("Last update:"):
                 fields = "Last update: 2026-01-05\n" + fields
             card.write_text(
-                f"---\nStatus: Human to do\nOwner: {owner}\nSummary: Register\n" + fields + "\n---\n",
+                f"---\nStatus: Human to-do\nOwner: {owner}\nSummary: Register\n" + fields + "\n---\n",
                 encoding="utf-8",
             )
             result = subprocess.run([sys.executable, script, folder], capture_output=True, text=True)

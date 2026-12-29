@@ -39,7 +39,7 @@ If only the person can check or decide, use **Blocked on Human**. Use **Waiting*
 
 ## The human's decisions batch into one lane
 
-Cards that need the human sit in Blocked on Human or Human to do. Blocked on Human cards name the exact ask in Blocked reason; Human to do cards carry the ask in the card itself. Both link the thing to act on at the top. The human clears the lane in one sitting instead of being pinged per decision. Nothing that only the human can supply is invented, guessed, or worked around.
+Cards that need the human sit in Blocked on Human or Human to-do. Blocked on Human cards name the exact ask in Blocked reason; Human to-do cards carry the ask in the card itself. Both link the thing to act on at the top. The human clears the lane in one sitting instead of being pinged per decision. Nothing that only the human can supply is invented, guessed, or worked around.
 
 ## Audit the board daily
 

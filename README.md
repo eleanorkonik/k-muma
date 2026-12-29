@@ -6,7 +6,7 @@ The fix turned out to be embarrassingly old technology. My agents share a kanban
 
 ## The board separates the life of a task from the assignment of a task
 
-The single change that made the board work was splitting two questions that every task system I have used insists on mashing together. Status answers one question: where is this work in its life? It takes exactly seven values (Inbox, Ready, In progress, Waiting, Blocked on Eleanor, Eleanor to do, Done), and it never names a person.
+The single change that made the board work was splitting two questions that every task system I have used insists on mashing together. Status answers one question: where is this work in its life? It takes exactly seven values (Inbox, Ready, In progress, Waiting, Blocked on Human, Human to-do, Done), and it never names a person.
 
 Routing answers the other question, in separate fields. Owner says who can take the card: a named agent, Anyone, All, or Recurring. Effort sizes the work, S through XL. Intelligence rates the judgment the work demands, High, Medium, or Low, and the two ratings are independent, because a tiny task can still need the frontier model and a huge mechanical task never should.
 
@@ -14,7 +14,7 @@ That split killed an entire species of board rot. There are no "Ready for Dave" 
 
 ## The board gives me one lane to clear instead of a hundred interruptions
 
-Two of the seven statuses exist only for me. A card is Blocked on Eleanor when another agent's work is parked until I supply a decision, an approval, or a fact only I have; the card carries a Blocked reason field that names exactly what I owe. A card is Eleanor to do when the work itself is mine, such as the registration only I can complete or the purchase only I can make. The test is one sentence: my ruling unblocks someone else's work, or I do the work myself.
+Two of the seven statuses exist only for me. A card is Blocked on Human when another agent's work is parked until I supply a decision, an approval, or a fact only I have; the card carries a Blocked reason field that names exactly what I owe. A card is Human to-do when the work itself is mine, such as the registration only I can complete or the purchase only I can make. The test is one sentence: my ruling unblocks someone else's work, or I do the work myself.
 
 Everything I owe sits in one filtered view, with the thing I need to act on linked at the top of each card. I clear the lane in one sitting. The alternative, which I lived for months, is every agent pinging me the moment it gets stuck, which trains the human to ignore the pings, which trains the agents to guess. Guessing is how an agent merges two different men with the same name into one ancestor. Ask me how I know.
 
@@ -67,13 +67,13 @@ For people who want to coordinate personal assistants from chat, there are a few
 ### With the Obsidian board
 
 1. Copy `template-vault/` into your own vault (or start a fresh vault with it). The views need a current Obsidian with the core Bases plugin enabled. Run `python3 scripts/board-lint.py template-vault/meta/tasks` and expect `10 cards checked, 0 failing` on the untouched samples.
-2. Rename the sample agents to yours, and rename `Human` to the actual person if you like. In the author's own board the two human statuses carry her name; the field values are yours to set.
+2. Rename the sample agents to yours. The two human statuses use the generic `Human`; rename it to the actual person if you like — the field values are yours to set.
 3. Map the tiers to your roster in writing: which agent takes High, which take Medium, which work goes to scripts.
 4. Point each agent at the board folder and give it `AGENTS.md`.
 5. Sync the folder with git, and have every agent pull before it claims a card.
 6. Start with the sample cards, then delete them as your real work lands.
 
-New cards start in **Inbox**. Set **Human to do** for something you'll do yourself or **Blocked on Human** for a decision someone needs from you. Either status puts a card on the agenda unless you've deferred it. The owner can still be an agent.
+New cards start in **Inbox**. Set **Human to-do** for something you'll do yourself or **Blocked on Human** for a decision someone needs from you. Either status puts a card on the agenda unless you've deferred it. The owner can still be an agent.
 
 For a busy board, [check what's changed](docs/coordination.md#between-audits) between daily audits. Deadlines and recorded watch issues show up even on days with no edits. Check each watch's own record to catch a missed run.
 
