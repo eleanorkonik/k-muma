@@ -12,23 +12,38 @@ When a situation changes — the human decides something in chat, a check shows 
 
 ## Claims prevent collisions
 
-Two agents can pick the same Ready card before either edit syncs. Claiming therefore has a protocol: set Claimed by and Claimed at, flip Status to In progress, sync, and re-read the card before starting. A claim older than 24 hours with no progress note is stale, and the daily audit returns the card to Ready. Shared cards (Owner All or Recurring) are never claimed by flipping the shared Status; each agent logs its own dated line on the card.
+Set Claimed by and Claimed at, switch to In progress, sync and re-read the card before starting. For Owner All or Recurring, leave the status Ready and log the run on the card. Record routine watch checks in the record named on the registry. Put gaps and recoveries on the card.
+
+For a partner without vault access, the designated writer records the task ID, assignment version and executor in the dated log, syncs and reads back all three. The partner waits for confirmation before starting.
 
 When two claims collide, the first claim to sync wins. The losing agent pulls, re-reads the card, and takes different work. Nobody starts work on a claim the synced card does not show.
 
-When the human rules on a Blocked on Human card, the card returns to its working owner and its Ready or In progress state in the same pass, with the ruling recorded in the log. All and Recurring cards complete per agent, in the card's log, and stay Ready for the next agent or the next run. A recurring card owned by a single named agent is the one exception: it may sit In progress while its run is active, and returns to Ready when the run ends.
+When the human settles a question, record the ruling and return the work to its owner and working status in the same pass. A recurring card owned by a single named agent can sit In progress during a run. Return it to Ready when the run ends.
 
 ## Verification beats say-so
 
 A card's premise is checked against the authoritative source before the card is surfaced as actionable, and the checker stamps the card with the date and the source. Work is verified before it is reported: the file is opened, the page is re-fetched, the count is checked. Every worker report ends with receipts — the file paths re-fetched, the tool output quoted, the timeline evidence cited. A report without receipts is an unverified claim and is labeled as one.
 
+### When a second attempt could matter
+
+With or without a prime, check the acting account for permission and prior attempts before sending, submitting, paying or editing a live record. Record the intended action first. A dated claim that already says what you'll do is enough. Verify the result in the original account and log a receipt before reporting completion. Keep sensitive details there. Share only the permitted outcome and reference.
+
+```text
+2026-01-05 09:04 UTC   T17 v2   Pending   Submit one registration for the workshop.
+2026-01-05 09:05 UTC   T17 v2   Accepted  Organizer's confirmation R482. No payment due.
+```
+
+After 24 hours without progress, return ordinary claims to **Ready**. For a prime's jobs or anything risky to repeat, check the source first. Record completed work. Return unfinished work to Ready only when the worker has stopped and a retry is safe. Apply the same safeguard before repeating an action with a missing receipt, including on the next run of a recurring job.
+
+If only the person can check or decide, use **Blocked on Human**. Use **Waiting** for other blockers. Fill in **Blocked reason**. Keep All and Recurring cards Ready. Hold only the affected action in the log and link a separate Blocked on Human card for any question. Ask for the missing fact and leave the result unverified. If only the person can see a registration, ask whether it went through. Never ask them to register again while the outcome is unclear.
+
 ## The human's decisions batch into one lane
 
 Cards that need the human sit in Blocked on Human or Human to do. Blocked on Human cards name the exact ask in Blocked reason; Human to do cards carry the ask in the card itself. Both link the thing to act on at the top. The human clears the lane in one sitting instead of being pinged per decision. Nothing that only the human can supply is invented, guessed, or worked around.
 
-## Every agent audits the board daily
+## Audit the board daily
 
-Each agent audits at least daily: status against reality, ratings against the work, stale claims, dead links, duplicate cards merged or cross-linked, and the human's same-day decisions swept into their cards. The audit is itself a Recurring card, and each agent's dated log line on it is the record that the audit ran.
+The [prime](coordination.md) audits its list daily and partners report changes. Each agent audits the remaining board daily. Check status, ratings, stale claims, links, duplicates, decisions and watch records. Log the audit on the recurring card. If the prime misses the agreed deadline, the named backup checks its list, tells the person once per outage what's covered and records the notice.
 
 ## Recurring work is registered, or it does not exist
 

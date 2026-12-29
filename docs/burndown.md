@@ -1,5 +1,7 @@
 # The burndown spends paid agent capacity before it expires
 
+Keep the existing plan for each allowance when adding a prime. Record any switch to a [shared reserve](../skills/k-muma/references/capacity.md) in the registry with the person's agreement. Only the prime plans refills for its list. Give its workers just the [assigned batch prompt](../prompts/burndown-prompt.md#a-batch-assigned-by-the-prime). The wave targets and failure criteria below apply to standalone waves. They skip the prime's jobs and allowances, even during refills and fallback work.
+
 ## The problem the burndown solves
 
 Agent subscriptions sell capacity in windows: a weekly allowance that resets on a fixed day, a shorter burst window inside it, a monthly plan. Capacity that is unused when the window resets is gone, and the money is already spent. Capacity overspent is worse: the work stops, or it spills into paid overage.

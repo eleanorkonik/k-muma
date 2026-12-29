@@ -1,19 +1,69 @@
-views:
-- type: kanban
-  name: Human agenda
-  filters:
-    and:
+filters:
+  and:
     - file.inFolder("meta/tasks")
-    - file.ext != "base"
-    - Owner.contains("Human")
+    - file.ext == "md"
+    - file.name != "Agent Task Board — index"
+    - file.name != "card-template"
     - or:
-      - Deferred until == null
-      - Deferred until <= today()
-  groupBy:
-    property: Status
-    direction: ASC
-  order:
-  - file.name
-  - Summary
-  - Priority
-  - Do by
+        - Status == "Blocked on Human"
+        - Status == "Human to do"
+formulas:
+  dated: 'note["Deferred until"].isType("date") && note["Deferred until"].toString().length == 10'
+  later: 'formula.dated && note["Deferred until"] > today()'
+  verified: >-
+    Verified.isType("date") && Verified.toString().length == 10 && Verified <= today() &&
+    (note["Verified against"].isType("string") || note["Verified against"].isType("link")) &&
+    !note["Verified against"].toString().trim().isEmpty()
+  Check: >-
+    if(note["Deferred until"] != null && !formula.dated, "Check deferral date",
+    if(!formula.verified, "Needs verification",
+    if(formula.dated && !formula.later && Verified < note["Deferred until"], "Recheck source", "")))
+views:
+  - type: kanban
+    name: Human agenda
+    filters:
+      and:
+        - '!formula.later'
+    groupBy:
+      property: Status
+      direction: ASC
+    order:
+      - file.name
+      - formula.Check
+      - Summary
+      - Blocked reason
+      - Priority
+      - Do by
+    sort:
+      - property: Priority
+        direction: ASC
+      - property: Do by
+        direction: ASC
+  - type: table
+    name: Needs verification
+    filters:
+      and:
+        - '!formula.Check.isEmpty()'
+    order:
+      - file.name
+      - formula.Check
+      - Status
+      - Summary
+      - Owner
+      - Verified
+      - Verified against
+      - Deferred until
+  - type: table
+    name: Deferred
+    filters:
+      and:
+        - formula.later
+    order:
+      - file.name
+      - Deferred until
+      - Status
+      - Summary
+      - Do by
+    sort:
+      - property: Deferred until
+        direction: ASC

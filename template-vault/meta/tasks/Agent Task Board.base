@@ -1,10 +1,21 @@
+formulas:
+  dated: 'note["Deferred until"].isType("date") && note["Deferred until"].toString().length == 10'
+  later: 'formula.dated && note["Deferred until"] > today()'
+  verified: >-
+    Verified.isType("date") && Verified.toString().length == 10 && Verified <= today() &&
+    (note["Verified against"].isType("string") || note["Verified against"].isType("link")) &&
+    !note["Verified against"].toString().trim().isEmpty()
+  Check: >-
+    if(note["Deferred until"] != null && !formula.dated, "Check deferral date",
+    if(!formula.verified, "Needs verification",
+    if(formula.dated && !formula.later && Verified < note["Deferred until"], "Recheck source", "")))
 views:
 - type: kanban
   name: Board
   filters:
     and:
     - file.inFolder("meta/tasks")
-    - file.ext != "base"
+    - file.ext == "md"
     - file.name != "Agent Task Board — index"
     - file.name != "card-template"
   groupBy:
@@ -24,8 +35,11 @@ views:
   filters:
     and:
     - file.inFolder("meta/tasks")
-    - file.ext != "base"
-    - Owner.contains("Human")
+    - file.ext == "md"
+    - or:
+      - Status == "Blocked on Human"
+      - Status == "Human to do"
+    - '!formula.later'
     - file.name != "Agent Task Board — index"
     - file.name != "card-template"
   groupBy:
@@ -33,6 +47,7 @@ views:
     direction: ASC
   order:
   - file.name
+  - formula.Check
   - Summary
   - Effort
   - Intelligence
@@ -43,7 +58,7 @@ views:
   filters:
     and:
     - file.inFolder("meta/tasks")
-    - file.ext != "base"
+    - file.ext == "md"
     - file.name != "Agent Task Board — index"
     - file.name != "card-template"
   order:

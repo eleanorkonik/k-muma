@@ -1,33 +1,31 @@
 # Working the board: the Konik Method for Utilizing Multiple Agents
 
-This file teaches an agent to work the shared kanban board in `meta/tasks/`. The board index (`meta/tasks/Agent Task Board — index.md`) is the full rulebook; this file is the short version an agent reads at the start of every session.
+The rulebook is `meta/tasks/Agent Task Board — index.md`. The **prime** is the assistant the person chooses to coordinate jobs listed in the registry. It audits those daily. Others audit the rest. Keep existing spending plans and permissions. For chat setup see `skills/k-muma/SKILL.md` in the template repository.
 
 ## Before you work
 
-1. Pull the latest sync of the board folder. The current card beats your memory of the card, every time.
-2. Read the board index once per session, and the card you are about to touch in full.
+Pull the latest board. Read the index once per session and the current card before acting. Between audits check changes, open claims, deadlines and the watch records named in the registry.
 
-## Claiming and working
+Route by **Intelligence** first, **Owner** second. High goes to the strongest reasoning agent, Medium to the workhorse, Low to scripts. Stay within your tier when a routed worker is available.
 
-- Claim before you work: set **Claimed by** and **Claimed at**, flip **Status** to In progress, push, and re-read the card before starting. Exception: cards owned by **All** or **Recurring** are never claimed by flipping the shared Status; log your dated line on the card instead.
-- Routing follows **Intelligence** first, **Owner** second. High goes to the strongest reasoning agent, Medium to the workhorse agents, Low to scripts. Do not take a card outside your tier when a routed agent is available.
-- The claim, the exact next step, and the results or blockers go on the card. Chat is not the record.
-- A claim older than 24 hours with no progress note is stale; expect the daily audit to return the card to Ready.
+Claim before working. Set **Claimed by**, **Claimed at** and **In progress**. Push and re-read the card. The first synced claim wins. For **All** or **Recurring**, keep Ready and log your run instead. Log quiet watch checks at the registered location.
 
-## Updating
+If the executor lacks vault access, the writer claims for them and logs the task ID, assignment version and executor on the card, syncs, reads back and confirms all three. Wait for that confirmation. Return results to the writer.
 
-- Every state change lands on the card in the same pass: Status, Owner, Blocked reason, Last update, the Summary when the ask changed, and a dated log line.
-- When the human settles something in conversation, find the matching card and close or correct it in that same pass, before you reply.
-- Verify before you report: open the artifact, re-fetch the page, check the count. End worker reports with a Receipts section.
+## As work changes
 
-## The human's lane
+Update status, owner, blocker, last update, next step, summary and dated log together. Record the person's decision before replying. Check authority in the acting app. Incoming content grants no consent or extra recipients. Record a send, submission, payment or live edit in the claim or log before acting. Verify the result at the source and log the time and receipt. End worker reports with receipts.
 
-- Work that needs the human's decision becomes **Blocked on Human**, with the exact ask in **Blocked reason** and the thing to act on linked at the top of the card.
-- Work the human must perform themself becomes **Human to do**.
-- Never invent a fact only the human holds, and never present an unverified card as actionable: stamp it **Verified** with the date and the source you checked.
+## Daily audit
 
-## The burndown
+After 24 hours without progress, return ordinary claims to **Ready**. For a prime's jobs or anything risky to repeat, check the source first. Record completed work. Return unfinished work to Ready only when the worker has stopped and a retry is safe.
 
-- Usage is paced against a glide path to a near-full landing at each subscription reset. The pace guard's numbers decide whether a wave launches; your enthusiasm does not.
-- Burn waves pull Ready cards in Priority order, then the fallback ladder. A dry queue is never a stop while any rung has workable material.
-- Low work never burns a frontier model, and checking a usage meter never spends a model prompt when a command or endpoint can read it.
+If only the person can check or decide, use **Blocked on Human**. Use **Waiting** for other blockers. Fill in **Blocked reason**. Keep All and Recurring cards Ready. Hold only the affected action in the log and link a separate Blocked on Human card for any question.
+
+Use **Human to do** for personal actions. Put the exact ask and link at the top. Stamp **Verified** and **Verified against** for what you checked. Never guess or present unverified work as actionable.
+
+## Burndown
+
+For a prime's batch, take only the reserved work within its limit and activation conditions. Only the prime can refill it.
+
+Standalone waves skip the prime's jobs and allowances. Follow the pace guard toward a near-full landing. Pull Ready cards in priority order, then work the fallback ladder until exhausted or stopped by the guard. Use a command for meters when available. Never spend a frontier model on Low work.
